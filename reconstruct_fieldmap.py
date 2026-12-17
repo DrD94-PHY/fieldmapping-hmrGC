@@ -10,8 +10,13 @@ from breast_mask import refine_hmrgc_mask, parse_crop, parse_polygon, parse_poly
 # ==========================================
 # 1. KONFIGURATION
 # ==========================================
-dicom_folder = r"\\klinik.bn\NAS\RAD-MRT\QILAB_Data\QSM_Daniel\20261211-QSM Session1\2_1-MP_inphase_QSM_06mm_iso\10000001\10000002"
-output_dir = r"C:\QSM\fieldmapping-hmrGC\output"
+dicom_folder = os.environ.get("HMRGC_DICOM_FOLDER")
+if not dicom_folder:
+    raise RuntimeError(
+        "Bitte die Umgebungsvariable HMRGC_DICOM_FOLDER setzen."
+    )
+
+output_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
 
 print("--- Starte DICOM-Einlesung für hmrGC ---")
 
