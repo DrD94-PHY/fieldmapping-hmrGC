@@ -227,3 +227,8 @@ venv.bak/
 
 
 # End of https://www.gitignore.io/api/c,osx,c++,linux,python
+
+
+# Eigene lokale Ergebnisse und Einstellungen
+/.vscode/
+/output/
